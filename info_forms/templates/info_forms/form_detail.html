@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Form{% endblock %}
+{% block content %}
+<h4>{{ cf.title }}</h4>
+<p><a href="{{ cf.responder_url }}" target="_blank">Link ya kujaza</a> | <a href="{{ cf.edit_url }}" target="_blank">Hariri</a></p>
+{% if info %}
+  <h6>Maswali</h6>
+  <ul>
+    {% for it in info.items %}
+      <li>{{ it.title }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

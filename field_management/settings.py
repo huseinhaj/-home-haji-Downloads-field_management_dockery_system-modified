@@ -98,6 +98,7 @@ INSTALLED_APPS = [
     'elearning',
     'curriculum',
     'ess_tracker',
+    'info_forms',
 ]
 
 MIDDLEWARE = [

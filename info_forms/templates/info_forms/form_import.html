@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Import Form from .docx{% endblock %}
+{% block content %}
+<h4>Tengeneza Google Form kutoka faili la .docx (auto-generate maswali)</h4>
+
+{% if stage == 'upload' %}
+<form method="post" enctype="multipart/form-data" class="card p-3">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Chagua faili la .docx</label>
+    <input type="file" name="docx" accept=".docx" class="form-control" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Soma maswali</button>
+  <a href="{% url 'info_forms:form_list' %}" class="btn btn-secondary">Ghairi</a>
+</form>
+{% else %}
+<p class="text-success">Maswali {{ count }} yamesomwa. Rekebisha JSON kama inahitajika, kisha tengeneza form.</p>
+<form method="post" class="card p-3">
+  {% csrf_token %}
+  <input type="hidden" name="create" value="1">
+  <div class="mb-3">
+    <label class="form-label">Kichwa cha Form</label>
+    <input type="text" name="title" class="form-control" value="Form from document" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Maelezo (optional)</label>
+    <textarea name="description" class="form-control" rows="2"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Maswali (JSON)</label>
+    <textarea name="questions_json" class="form-control" rows="18">{{ questions_json }}</textarea>
+  </div>
+  <button class="btn btn-primary" type="submit" {% if not forms_available %}disabled{% endif %}>Tengeneza Google Form</button>
+  <a href="{% url 'info_forms:form_import' %}" class="btn btn-secondary">Rudi</a>
+</form>
+{% if not forms_available %}
+<p class="text-warning small mt-2">Google haikuunganishwa. Bonyeza "Unganisha Google" kwenye dashboard kwanza.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

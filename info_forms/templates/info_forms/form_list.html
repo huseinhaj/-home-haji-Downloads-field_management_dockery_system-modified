@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Forms{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Google Forms Zangu</h4>
+  <a href="{% url 'info_forms:form_create' %}" class="btn btn-sm btn-primary">Tengeneza Form</a>
+  <a href="{% url 'info_forms:form_import' %}" class="btn btn-sm btn-outline-primary">Import kutoka .docx</a>
+</div>
+{% if not forms_available %}
+  <div class="alert alert-warning">Google haijaunganishwa. <a href="{% url 'info_forms:google_connect' %}">Unganisha akaunti</a>.</div>
+{% endif %}
+<table class="table table-striped">
+  <thead><tr><th>Kichwa</th><th>Responder</th><th></th></tr></thead>
+  <tbody>
+  {% for f in forms %}
+    <tr>
+      <td>{{ f.title }}</td>
+      <td><a href="{{ f.responder_url }}" target="_blank">Link ya kujaza</a></td>
+      <td>
+        <a href="{% url 'info_forms:form_detail' f.pk %}" class="btn btn-sm btn-secondary">Maelezo</a>
+        <a href="{% url 'info_forms:form_responses' f.pk %}" class="btn btn-sm btn-info">Majibu</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3" class="text-muted">Hakuna forms.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

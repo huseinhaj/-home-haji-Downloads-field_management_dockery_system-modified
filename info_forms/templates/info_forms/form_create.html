@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Tengeneza Form{% endblock %}
+{% block content %}
+<h4>Tengeneza Google Form</h4>
+<form method="post" class="card p-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Tengeneza</button>
+  <a href="{% url 'info_forms:form_list' %}" class="btn btn-secondary">Ghairi</a>
+</form>
+<p class="small text-muted mt-2">
+Mfano wa maswali JSON:<br>
+<code>[{"type":"text","title":"Jina lako?","required":true},{"type":"choice","title":"Jinsia","options":["Me","Ke"],"required":true},{"type":"scale","title":"Kiwango","low":1,"high":5}]</code>
+</p>
+{% endblock %}

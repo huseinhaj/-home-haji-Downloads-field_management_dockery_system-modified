@@ -1,0 +1,251 @@
+[
+  {
+    "type": "choice",
+    "title": "In your view, what should a single lesson under the new curriculum achieve above all else, in ANY subject? (Tick ONE most important)",
+    "options": [
+      "Learner acquisition of a stated competency",
+      "Learner participation and interaction",
+      "Coverage of content within the period",
+      "Assessment of learning outcomes",
+      "Linking learning to real-life situations",
+      "Development of values, attitudes and 21st-century skills"
+    ]
+  },
+  {
+    "type": "choice",
+    "title": "What is the usual length of a single lesson period in your school?",
+    "options": [
+      "40 min",
+      "60 min",
+      "80 min",
+      "Double period",
+      "Other: __________"
+    ]
+  },
+  {
+    "type": "paragraph",
+    "title": "What are the two biggest challenges ALL education students face when implementing a single lesson under the new curriculum, regardless of subject?"
+  },
+  {
+    "type": "choice",
+    "title": "Should ONE common model be used by all education students, or should each subject have its own model?",
+    "options": [
+      "One common model for all",
+      "Different models by subject group",
+      "One common model with subject adaptations"
+    ]
+  },
+  {
+    "type": "paragraph",
+    "title": "Which ONE model above do you suggest as MOST appropriate for a single lesson for ALL education students? Write its name:"
+  },
+  {
+    "type": "paragraph",
+    "title": "Why do you suggest this model? Give THREE reasons linked to the new curriculum and to its use across ALL subjects:"
+  },
+  {
+    "type": "paragraph",
+    "title": "How does this model work in DIFFERENT subject groups? Give one brief example for each:"
+  },
+  {
+    "type": "paragraph",
+    "title": "How does this model support (i) learner-centredness, (ii) competency development, and (iii) assessment in a single period, in any subject?"
+  },
+  {
+    "type": "paragraph",
+    "title": "What adaptation, if any, is needed to make this model work for ALL students — in large classes, with limited resources, and in a 40–80 minute period?"
+  },
+  {
+    "type": "checkbox",
+    "title": "What support do ALL education students need BEFORE going to school to use this model well? (Tick all that apply)",
+    "options": [
+      "One common lesson-plan template for all subjects",
+      "Demonstration / micro-teaching in university",
+      "Mentor coaching in school",
+      "Sample lesson videos from different subjects",
+      "Observation checklist usable in any subject",
+      "Subject-group examples (Arts, Science, Languages, Primary)"
+    ]
+  },
+  {
+    "type": "paragraph",
+    "title": "What should the mentor / supervisor observe during the single lesson, in ANY subject? List 5 indicators:"
+  },
+  {
+    "type": "paragraph",
+    "title": "What common mistakes should ALL education students avoid when using this model, regardless of subject?"
+  },
+  {
+    "type": "scale",
+    "title": "On a scale of 1–10, how confident are you that your suggested model can work for ALL education students in ordinary schools under the new curriculum?  Circle:  1  2  3  4  5  6  7  8  9  10",
+    "low": 1,
+    "high": 10,
+    "low_label": "1",
+    "high_label": "10"
+  },
+  {
+    "type": "choice",
+    "title": "Would you recommend this model to be adopted as the STANDARD model for single-lesson implementation for ALL education students?",
+    "options": [
+      "Yes, as it is",
+      "Yes, with adaptation",
+      "No"
+    ]
+  },
+  {
+    "type": "paragraph",
+    "title": "Any other suggestion or comment for making this model work for all education students:"
+  },
+  {
+    "type": "paragraph",
+    "title": "Reasons for your choice:"
+  },
+  {
+    "type": "paragraph",
+    "title": "Reason:  ............................................................................................................................................"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: 5E Model — Engage, Explore, Explain, Elaborate, Evaluate",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: 7E Model — Elicit, Engage, Explore, Explain, Elaborate, Evaluate, Extend",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Competency-Based / Outcome-Based Model — Starts from competency, learning activities and assessment",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Inquiry-Based Learning (IBL) — Learners investigate questions, evidence and conclusions",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Problem-Based Learning (PBL) — Lesson organised around a real-life problem",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Direct Instruction / Explicit Teaching — Teacher models, guided practice, independent practice",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Cooperative / Collaborative Learning — Structured group tasks and shared accountability",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Lesson Study Model — Plan – Teach – Observe – Reflect – Revise",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Experiential / Learning-by-Doing — Experience – Reflection – Concept – Application",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Differentiated Instruction — Same competency, varied tasks / support by learner need",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Project-Based / Task-Based Learning — Lesson built around a product or task",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "scale",
+    "title": "Rate: Other (specify): ______________ —",
+    "low": 1,
+    "high": 5,
+    "low_label": "Not appropriate",
+    "high_label": "Most appropriate"
+  },
+  {
+    "type": "paragraph",
+    "title": "Outline the structure of a single lesson (phase, teacher activity, learner activity, time)"
+  },
+  {
+    "type": "paragraph",
+    "title": "Assessment within the lesson (How will you know the competency was achieved, in any subject?"
+  },
+  {
+    "type": "paragraph",
+    "title": "Teaching and learning resources needed (low-cost / locally available options that work in any subject"
+  },
+  {
+    "type": "paragraph",
+    "title": "How will inclusion be handled? (Learners with different abilities, languages, backgrounds, in any class"
+  },
+  {
+    "type": "checkbox",
+    "title": "7.1 What support do ALL education students need BEFORE going to school to use this model well? (Tick all that apply)",
+    "options": [
+      "One common lesson-plan template for all subjects",
+      "Demonstration / micro-teaching in university",
+      "Mentor coaching in school",
+      "Sample lesson videos from different subjects",
+      "Observation checklist usable in any subject",
+      "Subject-group examples (Arts, Science, Languages, Primary)"
+    ]
+  },
+  {
+    "type": "paragraph",
+    "title": "7.2 What should the mentor / supervisor observe during the single lesson, in ANY subject? List 5 indicators:"
+  },
+  {
+    "type": "paragraph",
+    "title": "7.3 What common mistakes should ALL education students avoid when using this model, regardless of subject?"
+  },
+  {
+    "type": "paragraph",
+    "title": "8.3 Any other suggestion or comment for making this model work for all education students:"
+  },
+  {
+    "type": "text",
+    "title": "Your name (optional)"
+  },
+  {
+    "type": "text",
+    "title": "Date"
+  }
+]

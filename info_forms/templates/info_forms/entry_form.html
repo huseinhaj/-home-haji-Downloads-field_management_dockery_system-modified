@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Maelezo{% endblock %}
+{% block content %}
+<h4>{{ title }}</h4>
+<form method="post" class="card p-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Hifadhi</button>
+  <a href="{% url 'info_forms:entry_list' %}" class="btn btn-secondary">Ghairi</a>
+</form>
+{% endblock %}

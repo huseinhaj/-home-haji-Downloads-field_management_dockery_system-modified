@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Taarifa Zangu{% endblock %}
+{% block content %}
+<h4>Taarifa Zangu (Profil)</h4>
+<form method="post" class="card p-3 mb-3">
+  {% csrf_token %}
+  <div class="row g-2">
+    <div class="col-md-4">{{ form.key }}</div>
+    <div class="col-md-6">{{ form.value }}</div>
+    <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Hifadhi</button></div>
+  </div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Taarifa</th><th>Thamani</th><th></th></tr></thead>
+  <tbody>
+  {% for i in infos %}
+    <tr>
+      <td>{{ i.key }}</td>
+      <td>{{ i.value }}</td>
+      <td><a href="{% url 'info_forms:info_delete' i.pk %}" class="btn btn-sm btn-danger">Futa</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3" class="text-muted">Hakuna taarifa.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

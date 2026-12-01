@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Majibu{% endblock %}
+{% block content %}
+<h4>Majibu: {{ cf.title }}</h4>
+<p>Jumla: {{ responses|length }}</p>
+{% for r in responses %}
+  <div class="card mb-2"><div class="card-body">
+    <small class="text-muted">{{ r.lastSubmittedTime }}</small>
+    <pre class="small mb-0">{{ r.answers|pprint }}</pre>
+  </div></div>
+{% empty %}
+  <p class="text-muted">Hakuna majibu bado.</p>
+{% endfor %}
+{% endblock %}
