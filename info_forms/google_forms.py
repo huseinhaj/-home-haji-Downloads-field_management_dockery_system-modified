@@ -144,8 +144,20 @@ def add_questions(form_id, questions, user=None):
         requests = []
         for i, q in enumerate(chunk):
             requests.append({"createItem": {"item": q, "location": {"index": start + offset + i}}})
-        if requests:
+        if not requests:
+            continue
+        try:
             service.forms().batchUpdate(formId=form_id, body={"requests": requests}).execute()
+        except Exception:
+            # Fall back to one-by-one so a single bad item doesn't drop the rest.
+            for i, q in enumerate(chunk):
+                try:
+                    service.forms().batchUpdate(
+                        formId=form_id,
+                        body={"requests": [{"createItem": {"item": q, "location": {"index": start + offset + i}}}]},
+                    ).execute()
+                except Exception as e:
+                    logger.warning(f"Skipped question due to error: {e}")
 
 
 def get_form(form_id, user=None):
