@@ -223,6 +223,8 @@ def google_connect(request):
         return redirect('info_forms:dashboard')
     from google_auth_oauthlib.flow import Flow
     redirect_uri = request.build_absolute_uri(reverse('info_forms:google_callback'))
+    if not getattr(settings, 'DEBUG', False) and redirect_uri.startswith('http://'):
+        redirect_uri = 'https://' + redirect_uri[len('http://'):]
     flow = Flow.from_client_config(
         {
             "web": {
@@ -251,6 +253,8 @@ def google_callback(request):
     cid = google_forms._client_id()
     csec = google_forms._client_secret()
     redirect_uri = request.build_absolute_uri(reverse('info_forms:google_callback'))
+    if not getattr(settings, 'DEBUG', False) and redirect_uri.startswith('http://'):
+        redirect_uri = 'https://' + redirect_uri[len('http://'):]
     from google_auth_oauthlib.flow import Flow
     flow = Flow.from_client_config(
         {
@@ -265,7 +269,10 @@ def google_callback(request):
         state=state,
     )
     flow.redirect_uri = redirect_uri
-    flow.fetch_token(authorization_response=request.build_absolute_uri())
+    auth_response = request.build_absolute_uri()
+    if not getattr(settings, 'DEBUG', False) and auth_response.startswith('http://'):
+        auth_response = 'https://' + auth_response[len('http://'):]
+    flow.fetch_token(authorization_response=auth_response)
     creds = flow.credentials
     if not creds.refresh_token:
         messages.error(request, 'Hakuna refresh token. Jaribu tena ukiwa na prompt=consent.')
