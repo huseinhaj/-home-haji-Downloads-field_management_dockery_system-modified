@@ -80,6 +80,10 @@ def forms_available(user=None):
 
 # ---------- Question builders ----------
 def make_question(title, qtype, **kwargs):
+    if qtype in ("pageBreak", "section"):
+        return {"title": title, "pageBreakItem": {}}
+    if qtype in ("textBlock", "description"):
+        return {"title": title, "description": kwargs.get("description", ""), "textItem": {}}
     if qtype == "text":
         q = {"textQuestion": {"paragraph": False}}
     elif qtype == "paragraph":
@@ -133,11 +137,15 @@ def add_questions(form_id, questions, user=None):
         start = len(form.get("items", []) or [])
     except Exception:
         start = 0
-    requests = []
-    for i, q in enumerate(questions):
-        requests.append({"createItem": {"item": q, "location": {"index": start + i}}})
-    if requests:
-        service.forms().batchUpdate(formId=form_id, body={"requests": requests}).execute()
+    # Chunk to stay within Forms API batch limits.
+    chunk_size = 40
+    for offset in range(0, len(questions), chunk_size):
+        chunk = questions[offset:offset + chunk_size]
+        requests = []
+        for i, q in enumerate(chunk):
+            requests.append({"createItem": {"item": q, "location": {"index": start + offset + i}}})
+        if requests:
+            service.forms().batchUpdate(formId=form_id, body={"requests": requests}).execute()
 
 
 def get_form(form_id, user=None):

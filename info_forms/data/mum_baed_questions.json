@@ -1,5 +1,27 @@
 [
   {
+    "type": "pageBreak",
+    "title": "1. Purpose of this Tool"
+  },
+  {
+    "type": "textBlock",
+    "title": "This tool requests professional suggestions from members of the department (Education Department - Mon which teaching model will MOST appropriate for planning and implementing ONE single lesson under the new Competency Based Curriculum – the newly established curriculum. The proposed model will apply to ALL education students, regardless of subject, level taught or specialization. The suggestions will inform the selection, adaptation and standardisation of ONE common model that every education student can use during school-based learning.",
+    "description": ""
+  },
+  {
+    "type": "pageBreak",
+    "title": "2. Instructions to the Respondent"
+  },
+  {
+    "type": "textBlock",
+    "title": "Respond from your experience of the new curriculum, school-based learning and real classroom conditions.",
+    "description": "This tool is NOT subject specific. Where examples are needed, use any subject you teach or are familiar with\nTick (✓) where options are given, and write briefly, where explanation is requested.\nThere is no right or wrong answer. Your professional judgment is what matters.\nThe tool takes about 15–20 minutes to complete.\nPlease submit the completed tool to the facilitator immediately after filling it."
+  },
+  {
+    "type": "pageBreak",
+    "title": "3. What a Single Lesson Should Achieve"
+  },
+  {
     "type": "choice",
     "title": "In your view, what should a single lesson under the new curriculum achieve above all else, in ANY subject? (Tick ONE most important)",
     "options": [
@@ -10,6 +32,10 @@
       "Linking learning to real-life situations",
       "Development of values, attitudes and 21st-century skills"
     ]
+  },
+  {
+    "type": "paragraph",
+    "title": "Reasons for your choice:"
   },
   {
     "type": "choice",
@@ -37,72 +63,16 @@
   },
   {
     "type": "paragraph",
-    "title": "Which ONE model above do you suggest as MOST appropriate for a single lesson for ALL education students? Write its name:"
-  },
-  {
-    "type": "paragraph",
-    "title": "Why do you suggest this model? Give THREE reasons linked to the new curriculum and to its use across ALL subjects:"
-  },
-  {
-    "type": "paragraph",
-    "title": "How does this model work in DIFFERENT subject groups? Give one brief example for each:"
-  },
-  {
-    "type": "paragraph",
-    "title": "How does this model support (i) learner-centredness, (ii) competency development, and (iii) assessment in a single period, in any subject?"
-  },
-  {
-    "type": "paragraph",
-    "title": "What adaptation, if any, is needed to make this model work for ALL students — in large classes, with limited resources, and in a 40–80 minute period?"
-  },
-  {
-    "type": "checkbox",
-    "title": "What support do ALL education students need BEFORE going to school to use this model well? (Tick all that apply)",
-    "options": [
-      "One common lesson-plan template for all subjects",
-      "Demonstration / micro-teaching in university",
-      "Mentor coaching in school",
-      "Sample lesson videos from different subjects",
-      "Observation checklist usable in any subject",
-      "Subject-group examples (Arts, Science, Languages, Primary)"
-    ]
-  },
-  {
-    "type": "paragraph",
-    "title": "What should the mentor / supervisor observe during the single lesson, in ANY subject? List 5 indicators:"
-  },
-  {
-    "type": "paragraph",
-    "title": "What common mistakes should ALL education students avoid when using this model, regardless of subject?"
-  },
-  {
-    "type": "scale",
-    "title": "On a scale of 1–10, how confident are you that your suggested model can work for ALL education students in ordinary schools under the new curriculum?  Circle:  1  2  3  4  5  6  7  8  9  10",
-    "low": 1,
-    "high": 10,
-    "low_label": "1",
-    "high_label": "10"
-  },
-  {
-    "type": "choice",
-    "title": "Would you recommend this model to be adopted as the STANDARD model for single-lesson implementation for ALL education students?",
-    "options": [
-      "Yes, as it is",
-      "Yes, with adaptation",
-      "No"
-    ]
-  },
-  {
-    "type": "paragraph",
-    "title": "Any other suggestion or comment for making this model work for all education students:"
-  },
-  {
-    "type": "paragraph",
-    "title": "Reasons for your choice:"
-  },
-  {
-    "type": "paragraph",
     "title": "Reason:  ............................................................................................................................................"
+  },
+  {
+    "type": "pageBreak",
+    "title": "4. Suggested Models for a Single Lesson Applicable to All Subjects"
+  },
+  {
+    "type": "textBlock",
+    "title": "Rate EACH model for its appropriateness for ONE single lesson under the new curriculum, in a school-based setting, for ALL education students. Use: 5 = Most appropriate, 4 = Appropriate, 3 = Moderately appropriate, 2 = Less appropriate, 1 = Not appropriate. Consider whether it works in Arts AND Science, in Primary AND Secondary, and in large AND small classes.",
+    "description": ""
   },
   {
     "type": "scale",
@@ -201,8 +171,41 @@
     "high_label": "Most appropriate"
   },
   {
+    "type": "pageBreak",
+    "title": "5. Your First Choice — The Most Appropriate Model for ALL Education Students"
+  },
+  {
     "type": "paragraph",
-    "title": "Outline the structure of a single lesson (phase, teacher activity, learner activity, time)"
+    "title": "Which ONE model above do you suggest as MOST appropriate for a single lesson for ALL education students? Write its name:"
+  },
+  {
+    "type": "paragraph",
+    "title": "Why do you suggest this model? Give THREE reasons linked to the new curriculum and to its use across ALL subjects:"
+  },
+  {
+    "type": "paragraph",
+    "title": "How does this model work in DIFFERENT subject groups? Give one brief example for each:"
+  },
+  {
+    "type": "textBlock",
+    "title": "Arts / Humanities:",
+    "description": "Science / Mathematics:\nLanguages:\nPrimary / Early Childhood:"
+  },
+  {
+    "type": "paragraph",
+    "title": "How does this model support (i) learner-centredness, (ii) competency development, and (iii) assessment in a single period, in any subject?"
+  },
+  {
+    "type": "paragraph",
+    "title": "What adaptation, if any, is needed to make this model work for ALL students — in large classes, with limited resources, and in a 40–80 minute period?"
+  },
+  {
+    "type": "pageBreak",
+    "title": "6. Structure of the Suggested Single Lesson Generic Template for All Subjects"
+  },
+  {
+    "type": "paragraph",
+    "title": "Using your suggested model, outline how a single lesson should be structured. Use generic language that ANY education student can follow, in ANY subject. Indicate the phase, what the teacher does, what learners do, and the suggested time."
   },
   {
     "type": "paragraph",
@@ -217,8 +220,12 @@
     "title": "How will inclusion be handled? (Learners with different abilities, languages, backgrounds, in any class"
   },
   {
+    "type": "pageBreak",
+    "title": "7. Conditions for Successful Implementation by ALL Education Students"
+  },
+  {
     "type": "checkbox",
-    "title": "7.1 What support do ALL education students need BEFORE going to school to use this model well? (Tick all that apply)",
+    "title": "What support do ALL education students need BEFORE going to school to use this model well? (Tick all that apply)",
     "options": [
       "One common lesson-plan template for all subjects",
       "Demonstration / micro-teaching in university",
@@ -230,22 +237,57 @@
   },
   {
     "type": "paragraph",
-    "title": "7.2 What should the mentor / supervisor observe during the single lesson, in ANY subject? List 5 indicators:"
+    "title": "What should the mentor / supervisor observe during the single lesson, in ANY subject? List 5 indicators:"
   },
   {
     "type": "paragraph",
-    "title": "7.3 What common mistakes should ALL education students avoid when using this model, regardless of subject?"
+    "title": "What common mistakes should ALL education students avoid when using this model, regardless of subject?"
+  },
+  {
+    "type": "pageBreak",
+    "title": "8. Overall Recommendation"
+  },
+  {
+    "type": "scale",
+    "title": "On a scale of 1–10, how confident are you that your suggested model can work for ALL education students in ordinary schools under the new curriculum?  Circle:  1  2  3  4  5  6  7  8  9  10",
+    "low": 1,
+    "high": 10,
+    "low_label": "1",
+    "high_label": "10"
+  },
+  {
+    "type": "choice",
+    "title": "Would you recommend this model to be adopted as the STANDARD model for single-lesson implementation for ALL education students?",
+    "options": [
+      "Yes, as it is",
+      "Yes, with adaptation",
+      "No"
+    ]
+  },
+  {
+    "type": "textBlock",
+    "title": "If with adaptation, state the adaptation: [STRIPPED 75 bytes]",
+    "description": ""
   },
   {
     "type": "paragraph",
-    "title": "8.3 Any other suggestion or comment for making this model work for all education students:"
+    "title": "Any other suggestion or comment for making this model work for all education students:"
   },
   {
-    "type": "text",
-    "title": "Your name (optional)"
+    "type": "pageBreak",
+    "title": "Thank You"
+  },
+  {
+    "type": "textBlock",
+    "title": "Thank you for your professional suggestion. Your response will be used to select and refine ONE most appropriate model for single-lesson implementation under the new curriculum for ALL education students during School Based Learning.",
+    "description": ""
   },
   {
     "type": "text",
     "title": "Date"
+  },
+  {
+    "type": "text",
+    "title": "Your name (optional)"
   }
 ]
