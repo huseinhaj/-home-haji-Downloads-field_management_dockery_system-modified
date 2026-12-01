@@ -223,7 +223,7 @@ def google_connect(request):
         return redirect('info_forms:dashboard')
     from google_auth_oauthlib.flow import Flow
     redirect_uri = request.build_absolute_uri(reverse('info_forms:google_callback'))
-    if not getattr(settings, 'DEBUG', False) and redirect_uri.startswith('http://'):
+    if redirect_uri.startswith('http://') and 'localhost' not in redirect_uri and '127.0.0.1' not in redirect_uri:
         redirect_uri = 'https://' + redirect_uri[len('http://'):]
     flow = Flow.from_client_config(
         {
@@ -253,7 +253,7 @@ def google_callback(request):
     cid = google_forms._client_id()
     csec = google_forms._client_secret()
     redirect_uri = request.build_absolute_uri(reverse('info_forms:google_callback'))
-    if not getattr(settings, 'DEBUG', False) and redirect_uri.startswith('http://'):
+    if redirect_uri.startswith('http://') and 'localhost' not in redirect_uri and '127.0.0.1' not in redirect_uri:
         redirect_uri = 'https://' + redirect_uri[len('http://'):]
     from google_auth_oauthlib.flow import Flow
     flow = Flow.from_client_config(
@@ -270,7 +270,7 @@ def google_callback(request):
     )
     flow.redirect_uri = redirect_uri
     auth_response = request.build_absolute_uri()
-    if not getattr(settings, 'DEBUG', False) and auth_response.startswith('http://'):
+    if auth_response.startswith('http://') and 'localhost' not in auth_response and '127.0.0.1' not in auth_response:
         auth_response = 'https://' + auth_response[len('http://'):]
     flow.fetch_token(authorization_response=auth_response)
     creds = flow.credentials
