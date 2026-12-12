@@ -1,5 +1,5 @@
 from django.urls import path
-from . import redesign, views
+from . import views
 
 app_name = 'curriculum'
 
@@ -39,15 +39,8 @@ urlpatterns = [
     path('logbook/download-topic/<int:entry_id>/', views.download_topic_logbook_pdf, name='download_topic_logbook_pdf'),
     path('logbook/download-options/', views.logbook_download_options, name='logbook_download_options'),
 
-    # Login / Logout (TLM teachers)
-    path('login/', views.login_view, name='login'),
-    path('logout/', views.tlm_logout, name='tlm_logout'),
-
     # Teacher Registration (no login)
     path('register/', views.teacher_register, name='teacher_register'),
-    path('api/check-phone/', redesign.api_check_phone, name='api_check_phone'),
-    path('api/locations/', redesign.api_locations, name='api_locations'),
-    path('api/subjects/', redesign.api_subjects, name='api_subjects'),
     path('logout/', views.tlm_logout, name='tlm_logout'),
     path('api/get-districts/', views.ajax_get_districts, name='get_districts'),
     path('api/get-schools/', views.ajax_get_schools, name='get_schools'),
