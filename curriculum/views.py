@@ -1144,7 +1144,7 @@ def dashboard(request):
     recent_lessons = LessonPlan.objects.filter(student=student).select_related('subject').order_by('-created_at')[:3]
     recent_logbooks = LogbookEntry.objects.filter(student=student).select_related('subject_taught').order_by('-date')[:5]
 
-    return render(request, 'curriculum/dashboard_legacy.html', {
+    return render(request, 'curriculum/dashboard.html', {
         'student': student,
         'school': school,
         'schemes_count': schemes_count,
