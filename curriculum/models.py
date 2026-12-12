@@ -86,6 +86,12 @@ class TLMTeacher(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    handwriting_style = models.CharField(
+        max_length=40, blank=True, default='',
+        verbose_name="Mwandiko (Handwriting) wa PDF",
+        help_text="Mwandiko uliochaguliwa kwa PDF (unahifadhiwa ili uwe sawa kila mara)",
+    )
+
     class Meta:
         ordering = ['-created_at']
         verbose_name = "Mwalimu (TLM)"

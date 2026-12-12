@@ -93,6 +93,7 @@ _HANDWRITING_FONTS = [
     ('PatrickHand', 'PatrickHand', 'PatrickHand-Regular.ttf', None),
     ('Kalam', 'Kalam', 'Kalam-Regular.ttf', None),
     ('ShadowsIntoLight', 'ShadowsIntoLight', 'ShadowsIntoLight-Regular.ttf', None),
+    ('GloriaHallelujah', 'GloriaHallelujah', 'GloriaHallelujah-Regular.ttf', None),
 ]
 try:
     for _name, _bold, _reg_file, _bold_file in _HANDWRITING_FONTS:
@@ -218,7 +219,8 @@ def _handwriting_seed(teacher):
 
 
 def _pick_handwriting_fonts(teacher):
-    """Return (body_font, head_font) for handwritten mode, varying by teacher."""
+    """Return (body_font, head_font) for handwritten mode, varying by teacher.
+    The chosen style is saved on the teacher so regeneration reuses the same one."""
     registered = []
     for _name, _bold, _rf, _bf in _HANDWRITING_FONTS:
         try:
@@ -233,9 +235,22 @@ def _pick_handwriting_fonts(teacher):
             pass
     if not registered:
         return _HANDWRITING_FONT, _HANDWRITING_FONT_BOLD
+    # Reuse saved style if valid
+    saved = getattr(teacher, 'handwriting_style', '') or ''
+    for _name, _head in registered:
+        if saved == _name:
+            return _name, _head
+    # Pick a new style and save it
     seed = _handwriting_seed(teacher)
     idx = seed % len(registered)
-    return registered[idx]
+    chosen_name, chosen_head = registered[idx]
+    try:
+        if teacher is not None and getattr(teacher, 'pk', None):
+            teacher.handwriting_style = chosen_name
+            teacher.save(update_fields=['handwriting_style'])
+    except Exception:
+        pass
+    return chosen_name, chosen_head
 
 import logging
 
