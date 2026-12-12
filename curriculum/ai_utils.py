@@ -15,7 +15,7 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GOOGLE_API_KEY = (os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip().strip('"').strip("'").strip()
 
-PRIMARY_MODEL = "google/gemini-2.5-flash"  # Fast & cheap via OpenRouter
+PRIMARY_MODEL = "google/gemini-2.5-flash-lite"  # Faster via OpenRouter
 
 FALLBACK_MODELS_OPENROUTER = [
     "deepseek/deepseek-chat",
