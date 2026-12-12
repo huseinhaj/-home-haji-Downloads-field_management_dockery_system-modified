@@ -338,7 +338,7 @@ def pwa_manifest(request):
 
 def pwa_service_worker(request):
     """Serve the Service Worker JS for offline caching & PWA install."""
-    sw_code = '''const CACHE_NAME = "tlm-v9-blue";
+    sw_code = '''const CACHE_NAME = "tlm-v10-blue";
 const STATIC_ASSETS = [
   "/static/curriculum/pwa/icon-192.png",
   "/static/curriculum/pwa/icon-512.png",
@@ -2018,7 +2018,7 @@ RULES:
                 except StudentTeacher.DoesNotExist:
                     pass
             if school:
-                level_map = {'primary school': 'primary', 'ordinary level': 'ordinary', 'advanced level': 'advanced'}
+                level_map = {'primary school': 'primary', 'ordinary level': 'ordinary', 'advanced level': 'advanced', 'technical / veta': 'technical', 'technical': 'technical'}
                 edu_level = level_map.get((education_level or '').lower(), 'ordinary')
                 subj_obj = Subject.objects.filter(name__iexact=subject).first()
                 if subj_obj:
@@ -3385,7 +3385,7 @@ All text values must be plain strings. Use REAL Tanzanian content. Return ONLY t
                 school = tlm_teacher.school
             
             if school:
-                level_map = {'primary school': 'primary', 'ordinary level': 'ordinary', 'advanced level': 'advanced'}
+                level_map = {'primary school': 'primary', 'ordinary level': 'ordinary', 'advanced level': 'advanced', 'technical / veta': 'technical', 'technical': 'technical'}
                 edu_level = level_map.get((education_level or '').lower(), 'ordinary')
                 subj_obj = None
                 if subject_id:
@@ -5790,7 +5790,7 @@ def get_textbooks_by_level(request):
     if not level:
         return JsonResponse([], safe=False)
     level_name = level.name.lower()
-    level_map = {'primary': 'primary', 'ordinary': 'ordinary', 'advanced': 'advanced'}
+    level_map = {'primary': 'primary', 'ordinary': 'ordinary', 'advanced': 'advanced', 'technical': 'technical'}
     mapped = 'primary'
     for k, v in level_map.items():
         if k in level_name:

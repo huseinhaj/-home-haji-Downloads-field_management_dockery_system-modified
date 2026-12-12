@@ -36,6 +36,7 @@ LEVEL_CHOICES = [
     ('primary', 'Shule ya Msingi'),
     ('olevel', 'Sekondari · O-Level'),
     ('alevel', 'Sekondari · A-Level'),
+    ('technical', 'Vyuo vya Ufundi · VETA/NACTE'),
 ]
 
 # Our short level code -> the value the AI pipeline stores/expects
@@ -43,13 +44,16 @@ EDU_LEVEL = {
     'primary': 'Primary School',
     'olevel': 'Ordinary Level',
     'alevel': 'Advanced Level',
+    'technical': 'Technical / VETA',
 }
-SUBJECT_LEVEL = {'primary': 'primary', 'olevel': 'secondary', 'alevel': 'advanced'}
+SUBJECT_LEVEL = {'primary': 'primary', 'olevel': 'secondary', 'alevel': 'advanced', 'technical': 'technical'}
 
 CLASSES = {
     'primary': ['Darasa la %d' % n for n in range(1, 8)],
     'olevel': ['Form 1', 'Form 2', 'Form 3', 'Form 4'],
     'alevel': ['Form 5', 'Form 6'],
+    'technical': ['Grade III', 'Grade II', 'Grade I', 'NTA 4 (Basic Certificate)',
+                  'NTA 5 (Certificate)', 'NTA 6 (Diploma)'],
 }
 
 
