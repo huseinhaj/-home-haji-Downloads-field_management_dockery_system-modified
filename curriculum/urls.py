@@ -39,12 +39,9 @@ urlpatterns = [
     path('logbook/download-topic/<int:entry_id>/', views.download_topic_logbook_pdf, name='download_topic_logbook_pdf'),
     path('logbook/download-options/', views.logbook_download_options, name='logbook_download_options'),
 
-    # Login / Logout (TLM teachers)
-    path('login/', views.login_view, name='login'),
-    path('logout/', views.tlm_logout, name='tlm_logout'),
-
     # Teacher Registration (no login)
     path('register/', views.teacher_register, name='teacher_register'),
+    path('logout/', views.tlm_logout, name='tlm_logout'),
     path('api/get-districts/', views.ajax_get_districts, name='get_districts'),
     path('api/get-schools/', views.ajax_get_schools, name='get_schools'),
     path('api/save-teacher/', views.ajax_save_teacher, name='save_teacher'),
