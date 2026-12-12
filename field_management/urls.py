@@ -46,6 +46,9 @@ urlpatterns = [
 
     # School Results app
     path('shule/', include('results.urls')),
+    # Compatibility redirect: many mobile users type /school (English) instead of /shule/
+    path('school', RedirectView.as_view(url='/shule/', permanent=False)),
+    path('school/', RedirectView.as_view(url='/shule/', permanent=False)),
 
     # Teacher Transfer Matching app
     path('transfer/', include('transfer_app.urls', namespace='transfer')),

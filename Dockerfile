@@ -56,8 +56,8 @@ WORKDIR /app
 # We search for the versioned .so (e.g. libgdal.so.36) under the main
 # multiarch lib dir only, explicitly excluding the ogdi sub-directory
 # which ships its own incompatible libgdal.so that lacks GDALVersionInfo.
-RUN GDAL_PATH=$(find /usr/lib/x86_64-linux-gnu -maxdepth 1 -name 'libgdal.so.*' | sort -V | tail -1) && \
-    GEOS_PATH=$(find /usr/lib/x86_64-linux-gnu -maxdepth 1 -name 'libgeos_c.so.*' | sort -V | tail -1) && \
+RUN GDAL_PATH=$(find /usr/lib -maxdepth 2 -name 'libgdal.so.*' ! -path '*/ogdi/*' | sort -V | tail -1) && \
+    GEOS_PATH=$(find /usr/lib -maxdepth 2 -name 'libgeos_c.so.*' ! -path '*/ogdi/*' | sort -V | tail -1) && \
     echo "Detected GDAL_LIBRARY_PATH=$GDAL_PATH" && \
     echo "Detected GEOS_LIBRARY_PATH=$GEOS_PATH" && \
     printf "GDAL_LIBRARY_PATH=%s\nGEOS_LIBRARY_PATH=%s\n" "$GDAL_PATH" "$GEOS_PATH" > /app/.geoenv

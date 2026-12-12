@@ -29,6 +29,7 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     '.railway.app',
     '.up.railway.app',
+    'tlm.up.railway.app',
     'home-haji-downloads-fieldmanagementdockerysy-production.up.railway.app',
     'internshipmanagementsystem.online',
     'www.internshipmanagementsystem.online',
@@ -39,6 +40,7 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     'https://*.railway.app',
     'https://*.up.railway.app',
+    'https://tlm.up.railway.app',
     'https://home-haji-downloads-fieldmanagementdockerysy-production.up.railway.app',
     'https://internshipmanagementsystem.online',
     'https://www.internshipmanagementsystem.online',

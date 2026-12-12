@@ -23,6 +23,7 @@ DEBUG = os.environ.get('TTC_DEBUG', 'False').lower() == 'true'
 ALLOWED_HOSTS = os.environ.get(
     'TTC_ALLOWED_HOSTS',
     'localhost,127.0.0.1,0.0.0.0,.railway.app,.up.railway.app,'
+    'tlm.up.railway.app,'
     'home-haji-downloads-fieldmanagementdockerysy-production.up.railway.app,'
     'internshipmanagementsystem.online,www.internshipmanagementsystem.online',
 ).split(',')
@@ -31,6 +32,7 @@ CSRF_TRUSTED_ORIGINS = os.environ.get(
     'TTC_CSRF_TRUSTED_ORIGINS',
     'https://*.railway.app,https://*.up.railway.app,'
     'https://home-haji-downloads-fieldmanagementdockerysy-production.up.railway.app,'
+    'https://tlm.up.railway.app,'
     'https://internshipmanagementsystem.online,https://www.internshipmanagementsystem.online,'
     'http://localhost,http://localhost:8001,http://127.0.0.1:8001',
 ).split(',')
