@@ -3225,6 +3225,23 @@ def ajax_generate_lessonplan(request):
         present_students = data.get('present_students', '')
         teacher_name = data.get('teacher_name', '')
         school_name = data.get('school_name', '')
+        force_regenerate = bool(data.get('force_regenerate', False))
+
+        # ── Reuse cached lesson plan (instant) unless force_regenerate ──
+        if not force_regenerate:
+            try:
+                import hashlib as _hl
+                _cache_key = 'lp:' + _hl.md5(json.dumps({
+                    'el': education_level, 'cls': class_name, 'str': stream,
+                    'subj': subject, 'top': topic, 'sub': subtopic,
+                    'term': term, 'yr': year, 'dur': duration, 'fmt': data.get('format', 'table'),
+                    'lang': data.get('language', ''),
+                }, sort_keys=True).encode()).hexdigest()
+                _cached = cache.get(_cache_key)
+                if _cached and isinstance(_cached, dict) and _cached.get('data'):
+                    return JsonResponse({'success': True, 'data': _cached['data'], 'saved_id': _cached.get('saved_id'), 'cached': True})
+            except Exception as _ce:
+                logger.warning(f"[Lesson] cache lookup failed: {_ce}")
 
         full_class = f"{class_name}{stream}" if stream else class_name
 
@@ -3444,6 +3461,18 @@ All text values must be plain strings. Use REAL Tanzanian content. Return ONLY t
         except Exception as save_err:
             logger.warning(f"[Curriculum] LessonPlan save error: {save_err}")
 
+        # ── Cache the result for instant reuse ──
+        try:
+            import hashlib as _hl
+            _cache_key = 'lp:' + _hl.md5(json.dumps({
+                'el': education_level, 'cls': class_name, 'str': stream,
+                'subj': subject, 'top': topic, 'sub': subtopic,
+                'term': term, 'yr': year, 'dur': duration, 'fmt': data.get('format', 'table'),
+                'lang': data.get('language', ''),
+            }, sort_keys=True).encode()).hexdigest()
+            cache.set(_cache_key, {'data': lesson_data, 'saved_id': saved_id}, 60 * 60 * 24 * 7)
+        except Exception:
+            pass
         return JsonResponse({'success': True, 'data': lesson_data, 'saved_id': saved_id})
 
     except Exception as e:
