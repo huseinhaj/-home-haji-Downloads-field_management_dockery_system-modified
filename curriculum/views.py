@@ -718,25 +718,20 @@ def _cached_topic_subtopics(topic_id):
 
 @never_cache
 def landing(request):
-    """Public home / landing — new blue UI. If a teacher is registered, greet them."""
+    """Public landing page — shows tools. If teacher is registered, greet them."""
     teacher = get_tlm_teacher(request)
 
-    # Cached DB statistics (10-min TTL)
+    # Cached DB statistics + testimonials (10-min TTL)
     stats = _cached_landing_stats()
-    lessons = stats['total_lesson_plans']
-    if lessons >= 1000:
-        lessons_k = '%g<small>K</small>' % (round(lessons / 100) / 10)
-    else:
-        lessons_k = str(lessons)
 
-    return render(request, 'curriculum/dashboard.html', {
-        'tlm_teacher': teacher,
-        'stats': {
-            'teachers': stats['total_teachers'],
-            'lesson_plans_k': lessons_k,
-            'schemes': stats['total_schemes'],
-            'logbooks': stats['total_logbooks'],
-        },
+    return render(request, 'curriculum/landing.html', {
+        'teacher': teacher,
+        'total_teachers': stats['total_teachers'],
+        'total_schemes': stats['total_schemes'],
+        'total_lesson_plans': stats['total_lesson_plans'],
+        'total_logbooks': stats['total_logbooks'],
+        'total_notes': stats['total_notes'],
+        'testimonials': stats['testimonials'],
     })
 
 
