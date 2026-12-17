@@ -97,13 +97,17 @@ _HANDWRITING_FONTS = [
 ]
 try:
     for _name, _bold, _reg_file, _bold_file in _HANDWRITING_FONTS:
-        _reg_path = os.path.join(os.path.dirname(__file__), 'static', 'curriculum', 'fonts', _reg_file)
-        if os.path.exists(_reg_path):
-            pdfmetrics.registerFont(TTFont(_name, _reg_path))
-        if _bold_file:
-            _bold_path = os.path.join(os.path.dirname(__file__), 'static', 'curriculum', 'fonts', _bold_file)
-            if os.path.exists(_bold_path):
-                pdfmetrics.registerFont(TTFont(_bold, _bold_path))
+        try:
+            _reg_path = os.path.join(os.path.dirname(__file__), 'static', 'curriculum', 'fonts', _reg_file)
+            if os.path.exists(_reg_path):
+                pdfmetrics.registerFont(TTFont(_name, _reg_path))
+            if _bold_file:
+                _bold_path = os.path.join(os.path.dirname(__file__), 'static', 'curriculum', 'fonts', _bold_file)
+                if os.path.exists(_bold_path):
+                    pdfmetrics.registerFont(TTFont(_bold, _bold_path))
+        except Exception:
+            # Skip a broken/invalid font file without aborting the rest.
+            continue
 except Exception:
     pass
 
@@ -1808,6 +1812,7 @@ def ajax_generate_scheme(request):
         school_name = data.get('school_name', '')
         reference_source = data.get('reference_source', '')
         breaks = data.get('breaks', [])
+        force_regenerate = bool(data.get('force_regenerate', False))
         # ── Muundo / Format: 'table' (jedwali) au 'notable' (bila jedwali — VETA) ──
         _scheme_format = data.get('format', 'table')
         if _scheme_format not in ('table', 'notable'):
@@ -1818,11 +1823,64 @@ def ajax_generate_scheme(request):
         _school_level = _lang_tlm.school.level if _lang_tlm and _lang_tlm.school else ''
         language_instruction = _get_language_instruction(_scheme_language, subject, _school_level)
 
+        # ── Reuse cached scheme (instant) unless force_regenerate ──
+        if not force_regenerate:
+            try:
+                import hashlib as _hl
+                _cache_key = 'sch:' + _hl.md5(json.dumps({
+                    'el': education_level, 'cls': class_name, 'str': stream,
+                    'subj': subject, 'term': term, 'yr': year, 'wk': total_weeks,
+                    'ppw': periods_per_week, 'fmt': _scheme_format,
+                    'lang': _scheme_language, 'ref': reference_source,
+                    'syll': syllabus,
+                }, sort_keys=True).encode()).hexdigest()
+                _cached = cache.get(_cache_key)
+                if _cached and isinstance(_cached, dict) and _cached.get('data'):
+                    return JsonResponse({'success': True, 'data': _cached['data'],
+                                         'saved_id': _cached.get('saved_id'),
+                                         'groups': _cached.get('groups', []),
+                                         'format': _cached.get('format', _scheme_format),
+                                         'cached': True})
+            except Exception as _ce:
+                logger.warning(f"[Scheme] cache lookup failed: {_ce}")
+
         full_class_name = f"{class_name}{stream}" if stream else class_name
-        ref_text = f"\nReference source: {reference_source}" if reference_source else ''
+
+        # ── Adopt text from reference PDF (kitabu) ──
+        _ref_title, _ref_text = '', ''
+        try:
+            # reference_source may be a Textbook id
+            if reference_source and str(reference_source).isdigit():
+                from field_app.models import Textbook
+                tb = Textbook.objects.filter(id=int(reference_source)).first()
+                if tb and tb.file:
+                    _ref_text = _pdf_excerpt_for_topic(tb.file, subject, '')
+                    _ref_title = tb.title
+            if not _ref_text:
+                _lvl_code = (education_level or '').strip().lower()
+                if 'primary' in _lvl_code:
+                    _lvl_code = 'primary'
+                elif 'advanced' in _lvl_code:
+                    _lvl_code = 'advanced'
+                elif 'technical' in _lvl_code or 'veta' in _lvl_code:
+                    _lvl_code = 'technical'
+                else:
+                    _lvl_code = 'ordinary'
+                _ref_title, _ref_text = _gather_reference_text(subject, class_name, _lvl_code, '', '')
+        except Exception as _re:
+            logger.warning(f"[Scheme] ref gather failed: {_re}")
+        _ref_block = ''
+        if _ref_text:
+            _ref_block = (f"SOURCE MATERIAL — EXCERPT FROM \"{_ref_title}\" (kitabu/notes halisi):\n"
+                          f"<excerpt>\n{_ref_text}\n</excerpt>\n"
+                          "Use this source as your PRIMARY teaching reference: follow its syllabus coverage, "
+                          "definitions, notation and worked examples. Rewrite in your own teacher voice — "
+                          "do NOT copy passages word-for-word, but ADOPT the content, topics and examples.\n\n")
+
+        ref_text = (_ref_block + (f"\nReference source: {reference_source}" if reference_source else '')).strip()
 
         # ── Reuse saved scheme (instant) unless force_regenerate ──
-        _force = bool(data.get('force_regenerate', False))
+        _force = force_regenerate
         if not _force:
             try:
                 from field_app.models import SchemeOfWork, Subject, StudentTeacher
@@ -2075,6 +2133,24 @@ RULES:
             logger.warning(f"[Scheme] Save error (non-fatal): {save_err}")
 
         logger.info(f"[Scheme] DONE: {len(all_scheme_data)} rows from single AI call")
+
+        # ── Cache the result for instant reuse ──
+        try:
+            import hashlib as _hl
+            _cache_key = 'sch:' + _hl.md5(json.dumps({
+                'el': education_level, 'cls': class_name, 'str': stream,
+                'subj': subject, 'term': term, 'yr': year, 'wk': total_weeks,
+                'ppw': periods_per_week, 'fmt': _scheme_format,
+                'lang': _scheme_language, 'ref': reference_source,
+                'syll': syllabus,
+            }, sort_keys=True).encode()).hexdigest()
+            cache.set(_cache_key, {
+                'data': all_scheme_data, 'saved_id': saved_id,
+                'groups': [','.join(grp) for grp in month_groups],
+                'format': _scheme_format,
+            }, 60 * 60 * 24 * 7)
+        except Exception:
+            pass
 
         return JsonResponse({
             'success': True,
@@ -3028,7 +3104,7 @@ Education level: {kw.get('education_level')} | Term: {kw.get('term')} | Year: {k
 
 {kw.get('lp_language_instruction') or ''}
 
--- CONTENT MATCHING (CRITICAL) --
+{kw.get('ref_block') or ''}-- CONTENT MATCHING (CRITICAL) --
 ALL content below MUST be specifically about:
    - Subject: {kw.get('subject')}
    - Class: {kw.get('full_class') or kw.get('class_name')}
@@ -3259,6 +3335,32 @@ def ajax_generate_lessonplan(request):
         _lp_school_level = _lp_tlm.school.level if _lp_tlm and _lp_tlm.school else ''
         lp_language_instruction = _get_lp_language_instruction(_lp_language, subject, _lp_school_level)
 
+        # ── Adopt text from reference PDF (kitabu) ──
+        _lp_ref_title, _lp_ref_text = '', ''
+        try:
+            _lp_lvl_code = (education_level or '').strip().lower()
+            if 'primary' in _lp_lvl_code:
+                _lp_lvl_code = 'primary'
+            elif 'advanced' in _lp_lvl_code:
+                _lp_lvl_code = 'advanced'
+            elif 'technical' in _lp_lvl_code or 'veta' in _lp_lvl_code:
+                _lp_lvl_code = 'technical'
+            else:
+                _lp_lvl_code = 'ordinary'
+            _lp_ref_title, _lp_ref_text = _gather_reference_text(subject, class_name, _lp_lvl_code, topic, subtopic)
+        except Exception as _re:
+            logger.warning(f"[Lesson] ref gather failed: {_re}")
+        ref_block_lp = ''
+        if _lp_ref_text:
+            ref_block_lp = (f"SOURCE MATERIAL — EXCERPT FROM \"{_lp_ref_title}\" (kitabu/notes halisi):\n"
+                            f"<excerpt>\n{_lp_ref_text}\n</excerpt>\n"
+                            "Use this source as your PRIMARY teaching reference: follow its syllabus coverage, "
+                            "definitions, notation and worked examples for this topic. Rewrite in your own "
+                            "teacher voice — do NOT copy passages word-for-word, but ADOPT the content, "
+                            "topics and examples.\n\n")
+            # Prepend to language instruction so the inline prompt adopts it too
+            lp_language_instruction = ref_block_lp + lp_language_instruction
+
         # ── Muundo / Format: 'table' (IDDR) au 'notable' (E-Logbook bila jedwali) ──
         fmt = (data.get('format') or 'table').lower()
         period = data.get('period', '')
@@ -3272,6 +3374,7 @@ def ajax_generate_lessonplan(request):
                 total_boys=total_boys, total_girls=total_girls, total_students=total_students,
                 present_boys=present_boys, present_girls=present_girls, present_students=present_students,
                 period=period, time=period_time, lp_language_instruction=lp_language_instruction,
+                ref_block=ref_block_lp,
             )
         else:
             fmt = 'table'
@@ -6087,7 +6190,25 @@ def ajax_generate_lesson_note_from_lp(request):
             return JsonResponse({'success': False, 'error': 'Lesson Plan ID inahitajika'}, status=400)
         
         lp = LessonPlan.objects.get(id=lp_id)
-        
+
+        force_regenerate = bool(data.get('force_regenerate', False))
+        if not force_regenerate:
+            try:
+                import hashlib as _hl
+                _cache_key = 'ln:' + _hl.md5(str(lp_id).encode()).hexdigest()
+                _cached = cache.get(_cache_key)
+                if _cached and isinstance(_cached, dict) and _cached.get('note_data'):
+                    return JsonResponse({
+                        'success': True,
+                        'note_id': _cached.get('note_id'),
+                        'note_data': _cached['note_data'],
+                        'note_html': _cached.get('note_html', ''),
+                        'lang': _cached.get('lang', 'en'),
+                        'cached': True,
+                    })
+            except Exception as _ce:
+                logger.warning(f"[LessonNote] cache lookup failed: {_ce}")
+
         # Determine language based on school level + subject
         school_name = teacher.school.name if teacher.school else ''
         school_level = teacher.school.level if teacher.school else ''
@@ -6332,6 +6453,17 @@ Return ONLY valid JSON. No other text."""
                 content=note_content,
             )
             
+            try:
+                import hashlib as _hl
+                _cache_key = 'ln:' + _hl.md5(str(lp_id).encode()).hexdigest()
+                cache.set(_cache_key, {
+                    'note_id': note.id,
+                    'note_data': note_data,
+                    'note_html': note_content,
+                    'lang': 'sw' if sw else 'en',
+                }, 60 * 60 * 24 * 7)
+            except Exception:
+                pass
             return JsonResponse({
                 'success': True,
                 'note_id': note.id,
@@ -7425,6 +7557,22 @@ def ajax_generate_exam(request):
         if not class_name or not subject_name:
             return JsonResponse({'success': False, 'error': 'Tafadhali jaza darasa (class) na somo (subject).'}, status=400)
 
+        force_regenerate = bool(data.get('force_regenerate', False))
+        if not force_regenerate:
+            try:
+                import hashlib as _hl
+                _cache_key = 'exam:' + _hl.md5(json.dumps({
+                    'el': education_level, 'cls': class_name, 'subj': subject_name,
+                    'type': exam_type, 'dur': duration, 'tm': total_marks,
+                    'qc': question_count, 'lang': language, 'top': topics_input,
+                    'term': term, 'yr': year,
+                }, sort_keys=True).encode()).hexdigest()
+                _cached = cache.get(_cache_key)
+                if _cached and isinstance(_cached, dict) and _cached.get('exam_id'):
+                    return JsonResponse({**_cached, 'cached': True})
+            except Exception as _ce:
+                logger.warning(f"[Exam] cache lookup failed: {_ce}")
+
         subject_obj = Subject.objects.filter(id=subject_id).first() if subject_id else None
         school_name = teacher.school.name if teacher.school else ''
         teacher_name = teacher.full_name
@@ -7580,14 +7728,26 @@ The "answer" field MUST contain the correct answer AND brief marking points (for
             topics_covered=topics_covered,
         )
 
-        return JsonResponse({
+        _exam_payload = {
             'success': True,
             'exam_id': exam.id,
             'title': exam.title,
             'question_count': total_qs,
             'total_marks': exam.total_marks,
             'url': reverse('curriculum:exam_detail', args=[exam.id]),
-        })
+        }
+        try:
+            import hashlib as _hl
+            _cache_key = 'exam:' + _hl.md5(json.dumps({
+                'el': education_level, 'cls': class_name, 'subj': subject_name,
+                'type': exam_type, 'dur': duration, 'tm': total_marks,
+                'qc': question_count, 'lang': language, 'top': topics_input,
+                'term': term, 'yr': year,
+            }, sort_keys=True).encode()).hexdigest()
+            cache.set(_cache_key, _exam_payload, 60 * 60 * 24 * 7)
+        except Exception:
+            pass
+        return JsonResponse(_exam_payload)
     except Exception as e:
         logger.exception("[Exam Gen] Error")
         return JsonResponse({'success': False, 'error': str(e)[:300]}, status=500)
@@ -8471,9 +8631,31 @@ def ajax_generate_full_notes(request):
     topic = (data.get('topic') or '').strip()
     subtopic = (data.get('subtopic') or '').strip()
     language = (data.get('language') or 'auto').strip()
+    force_regenerate = bool(data.get('force_regenerate', False))
 
     if not (class_name and subject_name and topic):
         return JsonResponse({'success': False, 'error': 'Darasa, somo na topic zinahitajika'}, status=400)
+
+    # ── Reuse cached notes (instant) unless force_regenerate ──
+    if not force_regenerate:
+        try:
+            import hashlib as _hl
+            _cache_key = 'notes:' + _hl.md5(json.dumps({
+                'lvl': level, 'cls': class_name, 'subj': subject_name,
+                'top': topic, 'sub': subtopic, 'lang': language,
+            }, sort_keys=True).encode()).hexdigest()
+            _cached = cache.get(_cache_key)
+            if _cached and isinstance(_cached, dict) and _cached.get('note_data'):
+                return JsonResponse({
+                    'success': True,
+                    'note_id': _cached.get('note_id'),
+                    'note_data': _cached['note_data'],
+                    'note_html': _cached.get('note_html', ''),
+                    'lang': _cached.get('lang', 'en'),
+                    'cached': True,
+                })
+        except Exception as _ce:
+            logger.warning(f"[Notes] cache lookup failed: {_ce}")
 
     if not subject_id:
         subj_obj = Subject.objects.filter(name__iexact=subject_name).first()
@@ -8705,6 +8887,22 @@ Return ONLY valid JSON. No other text."""
         topic=topic,
         content=note_content,
     )
+
+    # ── Cache the result for instant reuse ──
+    try:
+        import hashlib as _hl
+        _cache_key = 'notes:' + _hl.md5(json.dumps({
+            'lvl': level, 'cls': class_name, 'subj': subject_name,
+            'top': topic, 'sub': subtopic, 'lang': language,
+        }, sort_keys=True).encode()).hexdigest()
+        cache.set(_cache_key, {
+            'note_id': note.id,
+            'note_data': note_data,
+            'note_html': note_content,
+            'lang': 'sw' if sw else 'en',
+        }, 60 * 60 * 24 * 7)
+    except Exception:
+        pass
 
     return JsonResponse({
         'success': True,
@@ -9272,6 +9470,20 @@ def ajax_generate_marking_scheme(request):
     if not (class_name and subject_name):
         return JsonResponse({'success': False, 'error': 'Darasa na somo zinahitajika'}, status=400)
 
+    # ── Reuse cached marking scheme (instant) ──
+    force_regenerate = False
+    try:
+        import hashlib as _hl
+        _cache_key = 'ms:' + _hl.md5(json.dumps({
+            'pid': paper_id, 'lvl': level, 'cls': class_name,
+            'subj': subject_name, 'ec': exam_code, 'yr': year, 'top': topic,
+        }, sort_keys=True).encode()).hexdigest()
+        _cached = cache.get(_cache_key)
+        if _cached and isinstance(_cached, dict) and _cached.get('content'):
+            return JsonResponse({'success': True, 'scheme': _cached, 'cached': True})
+    except Exception as _ce:
+        logger.warning(f"[MS] cache lookup failed: {_ce}")
+
     prompt = _marking_scheme_prompt(level, class_name, subject_name, exam_code, year, topic)
     scheme_data = None
     for _attempt in range(2):
@@ -9321,6 +9533,27 @@ def ajax_generate_marking_scheme(request):
         source='ai',
         created_by=request.user if request.user.is_authenticated else None,
     )
+    _scheme_payload = {
+        'id': ms.id,
+        'past_paper_id': ms.past_paper_id,
+        'education_level': ms.education_level,
+        'class_name': ms.class_name,
+        'subject_name': ms.subject_name,
+        'topic': ms.topic,
+        'exam_code': ms.exam_code,
+        'source': ms.source,
+        'content': ms.content,
+        'created_at': ms.created_at.strftime('%d %b %Y %H:%M'),
+    }
+    try:
+        import hashlib as _hl
+        _cache_key = 'ms:' + _hl.md5(json.dumps({
+            'pid': paper_id, 'lvl': level, 'cls': class_name,
+            'subj': subject_name, 'ec': exam_code, 'yr': year, 'top': topic,
+        }, sort_keys=True).encode()).hexdigest()
+        cache.set(_cache_key, _scheme_payload, 60 * 60 * 24 * 7)
+    except Exception:
+        pass
     return JsonResponse({
         'success': True,
         'scheme': {
