@@ -3945,7 +3945,7 @@ def _build_lp_pdf(lesson, form, teacher=None, handwritten=False):
     _is_veta = _is_veta_level(teacher, form.get('education_level', ''), form.get('format', ''))
 
     # Handwritten mode → tumia font ya mkono, wino wa bluu, karatasi plain
-    _ink = colors.HexColor('#000000')
+    _ink = colors.HexColor('#1e3a8a')
     _hdr_text = colors.white
     _body_text = colors.black
     _hdr_bg = NAVY
