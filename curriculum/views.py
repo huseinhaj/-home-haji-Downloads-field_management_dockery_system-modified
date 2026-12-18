@@ -199,29 +199,24 @@ def _vary_plain_run(text, fs, rng, font_pool):
         font_pool = [_HANDWRITING_FONT]
     out = []
     run_font = rng.choice(font_pool)
-    run_left = rng.randint(2, 5)
+    run_left = rng.randint(3, 7)
     for ch in text:
         if ch == ' ':
             out.append(' ')
-            if rng.random() < 0.6:
+            if rng.random() < 0.4:
                 run_font = rng.choice(font_pool)
-                run_left = rng.randint(2, 5)
+                run_left = rng.randint(3, 7)
             continue
         if ch == '\n':
             out.append('<br/>')
             continue
         if run_left <= 0:
             run_font = rng.choice(font_pool)
-            run_left = rng.randint(2, 5)
+            run_left = rng.randint(3, 7)
         run_left -= 1
-        delta = rng.choice((-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5))
-        size = max(8.0, min(16.0, float(fs) + delta))
+        delta = rng.choice((-0.8, -0.5, -0.3, 0.0, 0.3, 0.5, 0.8))
+        size = max(9.0, min(15.0, float(fs) + delta))
         tag = f'<font name="{run_font}" size="{size:.1f}">{ch}</font>'
-        r = rng.random()
-        if r < 0.08:
-            tag = f'<super>{tag}</super>'
-        elif r < 0.16:
-            tag = f'<sub>{tag}</sub>'
         out.append(tag)
     return ''.join(out)
 
@@ -2567,7 +2562,7 @@ def download_scheme_pdf(request):
         _fs = max(_fs, 11)
         _header_style = (_pdf_profile_seed(teacher, '', '') // 11) % 8
         _cover_style = (_pdf_profile_seed(teacher, '', '') // 13) % 3
-    _HandwrittenTable._hw_wobble = 0.6 if (handwritten and _HANDWRITING_AVAILABLE) else 0.0
+    _HandwrittenTable._hw_wobble = 0.35 if (handwritten and _HANDWRITING_AVAILABLE) else 0.0
 
     # ── Create Tanzania flag watermark ──
     _tz_watermark = None
@@ -3973,7 +3968,7 @@ def _build_lp_pdf(lesson, form, teacher=None, handwritten=False):
         _lp_fs = max(_lp_fs, 11)
         _header_style = (_pdf_profile_seed(teacher, '', '') // 11) % 8
         _cover_style = (_pdf_profile_seed(teacher, '', '') // 13) % 3
-    _HandwrittenTable._hw_wobble = 0.6 if (handwritten and _HANDWRITING_AVAILABLE) else 0.0
+    _HandwrittenTable._hw_wobble = 0.35 if (handwritten and _HANDWRITING_AVAILABLE) else 0.0
 
     # ── Determine language mode for LP (check form data for language hint) ──
     _lp_subj = str(form.get('subject', '') or '')
