@@ -4313,20 +4313,6 @@ def _build_lp_pdf(lesson, form, teacher=None, handwritten=False):
                 Paragraph(str(stage.get('learning_activities', stage.get('student_activities', '')) or ''), cell_s),
                 Paragraph(str(stage.get('assessment_criteria', '') or ''), cell_s),
             ])
-        # Jumla ya dakika — lazima ilingane na muda wa somo
-        _mins = []
-        for row in ld_data[1:]:
-            try:
-                _mins.append(int(float(row[1].text)))
-            except (TypeError, ValueError):
-                pass
-        if _mins and len(_mins) == len(ld) and sum(_mins) > 0:
-            _unit = 'dakika' if _lp_sw else 'min'
-            ld_data.append([
-                Paragraph(_tl('Total', _lp_sw), cell_s),
-                Paragraph(f"{sum(_mins)} {_unit}", cell_s),
-                Paragraph('', cell_s), Paragraph('', cell_s), Paragraph('', cell_s),
-            ])
         ld_tbl = Table(ld_data, colWidths=[72, 38, 118, 118, 105], repeatRows=1)
         ld_ts = [
             ('BACKGROUND', (0, 0), (-1, 0), _hdr_bg),
