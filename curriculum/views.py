@@ -193,44 +193,43 @@ def _hw_font_pool(teacher):
     return registered
 
 
-def _vary_plain_run(text, fs, rng, font_pool):
-    """Vary a plain (tag-free) run of text character by character."""
-    if not font_pool:
-        font_pool = [_HANDWRITING_FONT]
+def _vary_plain_run(text, fs, rng, font_name):
+    """Vary a plain (tag-free) run of text character by character.
+    A single font is used for the whole run so the slant direction stays
+    consistent (right/left/vertical) instead of mixing handwriting styles."""
+    if not font_name:
+        font_name = _HANDWRITING_FONT
     out = []
-    run_font = rng.choice(font_pool)
-    run_left = rng.randint(3, 7)
     for ch in text:
         if ch == ' ':
             out.append(' ')
-            if rng.random() < 0.4:
-                run_font = rng.choice(font_pool)
-                run_left = rng.randint(3, 7)
             continue
         if ch == '\n':
             out.append('<br/>')
             continue
-        if run_left <= 0:
-            run_font = rng.choice(font_pool)
-            run_left = rng.randint(3, 7)
-        run_left -= 1
-        delta = rng.choice((-0.8, -0.5, -0.3, 0.0, 0.3, 0.5, 0.8))
+        delta = rng.choice((-0.6, -0.3, 0.0, 0.3, 0.6))
         size = max(9.0, min(15.0, float(fs) + delta))
-        tag = f'<font name="{run_font}" size="{size:.1f}">{ch}</font>'
+        tag = f'<font name="{font_name}" size="{size:.1f}">{ch}</font>'
         out.append(tag)
     return ''.join(out)
 
 
-def _hw_vary_text(text, style, rng, font_pool=None):
-    """Vary font family and size per character (in short runs) to mimic
-    natural handwriting where the same letter is never written identically.
-    Run-length font selection keeps the style drifting naturally instead of
-    switching font on every single glyph (ransom-note effect)."""
+def _hw_vary_text(text, style, rng, fonts=None):
+    """Vary font size per character to mimic natural handwriting.
+    A single font (chosen for the teacher) is used so the slant direction
+    stays consistent. Only size jitters slightly."""
     if not isinstance(text, str):
         return text
     fs = getattr(style, 'fontSize', 11) or 11
-    if not font_pool:
-        font_pool = [_HANDWRITING_FONT]
+    if not fonts:
+        fonts = (_HANDWRITING_FONT, _HANDWRITING_FONT)
+    if isinstance(fonts, (list, tuple)) and len(fonts) >= 2:
+        body_font, head_font = fonts[0], fonts[1]
+    else:
+        body_font = fonts[0] if isinstance(fonts, (list, tuple)) else fonts
+        head_font = body_font
+    style_font = getattr(style, 'fontName', '') or ''
+    font_name = head_font if style_font == head_font else body_font
     if '<' in text:
         parts = re.split(r'(<[^>]+>)', text)
         out_parts = []
@@ -241,9 +240,9 @@ def _hw_vary_text(text, style, rng, font_pool=None):
             if not part:
                 out_parts.append(part)
                 continue
-            out_parts.append(_vary_plain_run(part, fs, rng, font_pool))
+            out_parts.append(_vary_plain_run(part, fs, rng, font_name))
         return ''.join(out_parts)
-    return _vary_plain_run(text, fs, rng, font_pool)
+    return _vary_plain_run(text, fs, rng, font_name)
 
 
 def _hw_vary_elements(elements, teacher):
@@ -251,17 +250,17 @@ def _hw_vary_elements(elements, teacher):
     if not (teacher is not None):
         return
     rng = _hw_random.Random(_handwriting_seed(teacher))
-    pool = _hw_font_pool(teacher)
+    fonts = _pick_handwriting_fonts(teacher)
     for el in list(elements):
         if isinstance(el, Paragraph):
-            new_text = _hw_vary_text(el.text, el.style, rng, pool)
+            new_text = _hw_vary_text(el.text, el.style, rng, fonts)
             if new_text != el.text:
                 elements[elements.index(el)] = Paragraph(new_text, el.style)
         elif isinstance(el, Table):
             for row in getattr(el, '_cellvalues', []) or []:
                 for i, cell in enumerate(row):
                     if isinstance(cell, Paragraph):
-                        new_text = _hw_vary_text(cell.text, cell.style, rng, pool)
+                        new_text = _hw_vary_text(cell.text, cell.style, rng, fonts)
                         if new_text != cell.text:
                             row[i] = Paragraph(new_text, cell.style)
 
